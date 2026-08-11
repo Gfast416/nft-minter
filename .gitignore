@@ -1,0 +1,15 @@
+# secrets — NEVER commit
+config.env
+.env
+*.key
+*.pem
+wallet.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# os
+.DS_Store
