@@ -17,12 +17,14 @@ from adapters.base import Adapter
 from adapters.candy_machine_v2 import CandyMachineV2
 from adapters.erc721 import ERC721Adapter
 from adapters.erc1155 import ERC1155Adapter
+from adapters.robinhood import RobinhoodAdapter
 
 ADAPTERS = {
     "candy_machine_v2": CandyMachineV2,
     "candy_machine_v3": CandyMachineV2,  # v3 pakai struct beda, TODO
     "erc721": ERC721Adapter,
     "erc1155": ERC1155Adapter,
+    "robinhood": RobinhoodAdapter,       # Robinhood Chain (EVM L2, chainId 4663)
     # "magic_eden": MagicEden,    # Solana ME = CMv2 di bawah hood
     # "opensea": OpenSea,         # ETH Seaport
 }
