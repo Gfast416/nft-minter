@@ -1,18 +1,16 @@
 # nft-minter
 
-Auto mint-sniper (ikutan mint, bukan bikin). Modular: 1 adapter per platform.
+Auto mint-sniper (ikutan mint, bukan bikin). **EVM-only** (Ethereum, Base, Polygon,
+Arbitrum, Robinhood Chain, dll). Modular: 1 adapter per platform.
 
 ## Platform yang didukung
 
-| MINT_TYPE | Chain | Status |
-|-----------|-------|--------|
-| `candy_machine_v2` | Solana | structure (isi mint_v2 ix) |
-| `erc721` | EVM (ETH/Base/Polygon/Arb) | jadi (auto-detect mint sig) |
-| `erc1155` | EVM multi-token | jadi |
-| `robinhood` | Robinhood Chain (EVM L2) | jadi (subclass erc721) |
-
-Tambah platform = buat `adapters/<nama>.py` turun dari `Adapter`, daftarkan
-di `ADAPTERS` (minter.py).
+| MINT_TYPE | Chain | Note |
+|-----------|-------|------|
+| `erc721` | EVM standar | auto-detect mint sig, support bayar mint (`MINT_PRICE`) |
+| `erc1155` | EVM multi-token | sama, + `TOKEN_ID`/`AMOUNT` |
+| `robinhood` | Robinhood Chain (EVM L2, chainId 4663) | subclass erc721 |
+| `copium` | thirdweb claim (Copium/COPIUM) | watch sampe claim live |
 
 ## Setup
 
@@ -27,19 +25,20 @@ python3 minter.py
 
 | Var | Arti |
 |-----|------|
-| `CHAIN` | `solana` / `evm` |
-| `RPC_URL` | endpoint node (paid disarankan) |
-| `PRIVATE_KEY` | wallet lu (base58 / hex) |
+| `RPC_URL` | endpoint node (PAID disarankan buat snipe) |
+| `PRIVATE_KEY` | wallet lu (hex) |
 | `WALLET` | alamat tujuan |
-| `MINT_TARGET` | CMv2 ID / contract address |
+| `MINT_TARGET` | NFT contract address |
 | `MINT_TYPE` | pilih di tabel atas |
 | `MODE` | `watch` (pantau) / `instant` (langsung) |
-| `SNIPE_DELAY` | delay detik setelah target live |
+| `SNIPE_DELAY` | delay detik setelah live |
 | `MAX_RETRY` | retry kalau tx gagal |
 | `PRIORITY_FEE` | tip ekstra biar prioritas |
-| `TOKEN_ID` / `AMOUNT` | khusus ERC1155 |
+| `MINT_PRICE` | wei, 0 = free mint (isi kalau mint berbayar) |
+| `TOKEN_ID` / `AMOUNT` | khusus ERC1155 / thirdweb |
 
 ## Note
 
-Mint tx butuh template exact per collection (IDL / ABI). Solana CMv2 perlu
-instruction `mint_v2` + accounts — isi di `candy_machine_v2.py` sebelum `send`.
+- `erc721` auto-coba 10 signature mint umum (mint/safeMint/claim/dll) sampe callable
+- Kalau mint butuh bayar, isi `MINT_PRICE` (wei) → bot inject `value` otomatis
+- Solana gak didukung (fokus EVM)

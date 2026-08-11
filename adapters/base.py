@@ -18,6 +18,8 @@ class Adapter(abc.ABC):
         self.retry = retry
         self.priority = priority
         self.mode = mode
+        # MINT_PRICE (wei) — kalau mint butuh bayar ETH, isi di env. 0 = free mint
+        self.mint_price = int(os.getenv("MINT_PRICE", "0"))
 
     @abc.abstractmethod
     def build_tx(self) -> Any:
