@@ -1,4 +1,5 @@
 """ERC-1155 mint adapter (EVM multi-token)."""
+import os
 from adapters.base import Adapter
 from web3 import Web3
 from eth_account import Account
@@ -18,8 +19,8 @@ ERC1155_ABI = [{
 class ERC1155Adapter(Adapter):
     def __init__(self, *a, **k):
         super().__init__(*a, **k)
-        self.token_id = int(os_getenv("TOKEN_ID", "0"))
-        self.amount = int(os_getenv("AMOUNT", "1"))
+        self.token_id = int(os.getenv("TOKEN_ID", "0"))
+        self.amount = int(os.getenv("AMOUNT", "1"))
         self.w3 = Web3(Web3.HTTPProvider(self.rpc))
         if not self.w3.is_connected():
             raise RuntimeError(f"RPC gak connect: {self.rpc}")
@@ -44,8 +45,3 @@ class ERC1155Adapter(Adapter):
         tx_hash = self.w3.eth.send_raw_transaction(signed.raw_transaction)
         rcpt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
         return tx_hash.hex() + f" (block {rcpt['blockNumber']})"
-
-
-def os_getenv(k, d):
-    import os
-    return os.getenv(k, d)

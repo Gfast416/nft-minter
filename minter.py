@@ -28,11 +28,26 @@ ADAPTERS = {
 
 
 def load_cfg():
+    from web3 import Web3
     req = ["RPC_URL", "PRIVATE_KEY", "WALLET", "MINT_TARGET"]
     miss = [k for k in req if not os.getenv(k)]
     if miss:
         print(f"[ERR] Config kurang: {miss}")
         sys.exit(1)
+    
+    # Validate addresses
+    wallet = os.getenv("WALLET")
+    target = os.getenv("MINT_TARGET")
+    
+    if not Web3.is_address(wallet):
+        print(f"[ERR] Invalid WALLET address: {wallet}")
+        sys.exit(1)
+    
+    if not Web3.is_address(target):
+        print(f"[ERR] Invalid MINT_TARGET address: {target}")
+        sys.exit(1)
+    
+    print(f"[OK] Config valid")
 
 
 def main():

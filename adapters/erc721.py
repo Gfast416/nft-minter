@@ -117,7 +117,11 @@ class ERC721Adapter(Adapter):
     def _watch(self):
         import time
         print(f"[*] Watch: nunggu mint live (totalSupply / mint sig)...")
+        check_count = 0
         while not self._is_live():
+            check_count += 1
+            if check_count % 20 == 0:  # Log every 20 checks (60 seconds)
+                print(f"[*] Still watching... ({check_count} checks)")
             time.sleep(3)
         print(f"[*] MINT LIVE! kirim tx...")
         self._instant()
